@@ -17,6 +17,7 @@ jobs:
       - run: python update_phish.py
         env:
           SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
+          MB_AUTH_KEY: ${{ secrets.MB_AUTH_KEY }}
       - name: Publish to the phish branch (keeps no history)
         run: |
           cd out
