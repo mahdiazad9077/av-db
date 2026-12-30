@@ -4,8 +4,7 @@ import requests
 from cryptography.hazmat.primitives import hashes, serialization
 from cryptography.hazmat.primitives.asymmetric import ec
 
-URL = ("https://raw.githubusercontent.com/Phishing-Database/"
-       "Phishing.Database/master/phishing-domains-ACTIVE.txt")
+URL = "https://phish.co.za/latest/phishing-domains-ACTIVE.txt"
 
 r = requests.get(URL, timeout=120)
 r.raise_for_status()
