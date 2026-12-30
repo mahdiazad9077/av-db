@@ -1,0 +1,28 @@
+name: update-phishing
+on:
+  schedule:
+    - cron: "41 3 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests cryptography
+      - run: python update_phish.py
+        env:
+          SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
+      - name: Publish to the phish branch (keeps no history)
+        run: |
+          cd out
+          git init -q -b phish
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add .
+          git commit -qm "phishing list"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" phish
